@@ -1,0 +1,199 @@
+/* Blue-and-white porcelain: white glaze, cobalt drawing, nothing else. The only other colour is the
+   red of an error. Every colour lives in the two lists below, light and dark. */
+:root {
+  --glaze: #F4F6FB;            /* page */
+  --sheet: #FFFFFF;            /* desk, dialogs */
+  --ink: #15213B;
+  --ink-soft: #55617D;         /* 5.8:1 on the page colour */
+  --hairline: #D9E0EE;
+  --cobalt: #1D4FA6;
+  --cobalt-press: #163E85;
+  --on-cobalt: #FFFFFF;
+  --cobalt-wash: #E3EBFA;
+  --strip-idle: #D3DBEA;       /* not listened to yet */
+  --strip-quiet: #B4C0D8;      /* listened to, nobody speaking */
+  --strip-line: #6F94D6;       /* a recognised line */
+  --alarm: #B3261E;
+  --shadow: 0 1px 0 var(--hairline), 0 10px 24px -18px rgb(21 33 59 / .45);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glaze: #0E1526;
+    --sheet: #162036;
+    --ink: #E8EDF8;
+    --ink-soft: #A3AFC9;
+    --hairline: #2A3753;
+    --cobalt: #8FB4FF;
+    --cobalt-press: #B1CAFF;
+    --on-cobalt: #0E1526;
+    --cobalt-wash: #22325A;
+    --strip-idle: #2C3957;
+    --strip-quiet: #45557A;
+    --strip-line: #5E86D6;
+    --alarm: #FFB4AB;
+    --shadow: 0 1px 0 var(--hairline), 0 12px 24px -16px rgb(0 0 0 / .8);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }        /* the page doesn't jump sideways when a scrollbar appears */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--glaze);
+  color: var(--ink);
+  font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}
+h1, h2, p, ol, dl, dd { margin: 0; padding: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 6px; }
+
+/* Buttons */
+.button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--cobalt);
+  background: var(--sheet);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 6px 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button:hover { border-color: var(--cobalt); }
+.button:active { background: var(--cobalt-wash); }
+.button.strong { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-cobalt); }
+.button.strong:hover { background: var(--cobalt-press); }
+.button.quiet { background: none; border-color: transparent; padding-inline: 10px; }
+.button.quiet:hover { background: var(--cobalt-wash); }
+.check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--cobalt); }
+
+/* Top line */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+.top h1 { font-size: 15px; font-weight: 700; }
+.status { margin: 0 auto 0 14px; color: var(--ink-soft); }
+
+/* The desk: file name, tools and the strip */
+main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; }
+.desk {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--sheet);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 20px 24px 14px;
+}
+.desk-head { display: flex; align-items: flex-end; gap: 24px; min-height: 62px; }
+.desk-title { flex: 1; min-width: 0; }
+.desk-title h2 { font-size: 22px; line-height: 1.35; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desk-title p { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.desk-tools { display: flex; align-items: center; gap: 10px; }
+.strip { display: block; width: 100%; height: 72px; margin-top: 14px; }
+.strip-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.keys { white-space: nowrap; overflow: hidden; }
+kbd {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 0 5px;
+}
+
+/* Before a recording is open, the desk is the whole page: it tells you what to do next. */
+.is-waiting .desk { padding-block: 56px 52px; }
+.is-waiting .strip { height: 24px; margin-top: 28px; }
+.is-waiting .desk-head { align-items: center; }
+.is-waiting .desk-title h2 { font-size: 28px; white-space: normal; }
+.is-waiting .desk-title p { max-width: 58ch; margin-top: 6px; }
+.is-waiting .button.strong { font-size: 16px; padding: 10px 20px; }
+
+/* While a file hangs over the window */
+.is-dragging .desk { background: var(--cobalt-wash); box-shadow: 0 0 0 2px var(--cobalt); }
+
+/* The lines */
+.lines { list-style: none; margin-top: 18px; }
+.line {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: baseline;
+  border-radius: 8px;
+  scroll-margin: calc(var(--desk-height, 220px) + 12px) 0 24px;   /* keeps the current line clear of the desk */
+}
+.line:hover { background: color-mix(in srgb, var(--cobalt-wash) 45%, transparent); }
+.line.is-current { background: var(--cobalt-wash); }
+.line-time {
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  text-align: right;
+  background: none;
+  border: 0;
+  padding: 10px 14px 10px 8px;
+  cursor: pointer;
+}
+.line-time:hover, .is-playing .line-time { color: var(--cobalt); font-weight: 700; }
+.line-text {
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 22px;
+  line-height: 1.6;
+  padding: 4px 12px 4px 6px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+.line-text:focus { outline: 2px solid var(--cobalt); outline-offset: 0; background: var(--sheet); }
+
+.is-error #title { color: var(--alarm); }
+
+/* Dialogs */
+dialog {
+  width: min(460px, calc(100vw - 32px));
+  border: 0;
+  border-radius: 14px;
+  padding: 24px;
+  color: var(--ink);
+  background: var(--sheet);
+  box-shadow: 0 24px 64px rgb(10 18 38 / .35);
+}
+dialog::backdrop { background: rgb(14 21 38 / .45); }
+dialog h2 { font-size: 19px; margin-bottom: 14px; }
+.field { font-weight: 600; }
+dialog input[type="range"] { width: 100%; margin: 10px 0 2px; accent-color: var(--cobalt); }
+.range-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-soft); }
+.help { font-size: 13px; color: var(--ink-soft); margin: 4px 0 18px; }
+.check + .help { margin-left: 24px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; font-size: 13px; border-top: 1px solid var(--hairline); padding-top: 14px; }
+.facts dt { color: var(--ink-soft); }
+.dialog-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+footer { width: 100%; max-width: 1120px; margin: 0 auto; padding: 14px 24px 22px; font-size: 12.5px; color: var(--ink-soft); }
+
+@media (max-width: 820px) {
+  .desk-head { flex-wrap: wrap; align-items: flex-start; }
+  .desk-title { flex-basis: 100%; }
+  .keys { display: none; }
+}

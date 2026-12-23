@@ -1,0 +1,8 @@
+# Keep every text file with plain \n line ends, on Windows too. The app checks its files by size and
+# fingerprint, and Windows line ends would change both.
+* text=auto eol=lf
+*.onnx binary
+*.onnx.* binary
+*.wasm binary
+*.png binary
+*.mp3 binary

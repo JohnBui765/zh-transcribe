@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js",
+    "test:app": "node tests/acceptance.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

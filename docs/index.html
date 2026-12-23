@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<!-- © 2026 JohnBui765. All rights reserved. Do not copy, republish or use for AI training. See LICENSE.txt. -->
+<title>ZH Transcribe</title>
+<meta name="description" content="Turns Chinese recordings into text on your own computer. Works offline.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F6FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1526" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/config.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <h1>ZH Transcribe</h1>
+  <p id="status" class="status" role="status">Starting</p>
+  <button id="install" class="button quiet" type="button" hidden>Install app</button>
+  <button id="open-settings" class="button quiet" type="button">Settings</button>
+</header>
+
+<main>
+  <!-- The desk stays in view while the lines scroll underneath it. -->
+  <section class="desk" aria-label="Recording">
+    <div class="desk-head">
+      <div class="desk-title">
+        <h2 id="title">Starting</h2>
+        <p id="subtitle"></p>
+      </div>
+      <div class="desk-tools">
+        <button id="main-action" class="button strong" type="button" hidden></button>
+        <label id="times-option" class="check" hidden><input id="include-times" type="checkbox"> Include times</label>
+        <button id="copy" class="button" type="button" hidden>Copy</button>
+        <button id="save" class="button" type="button" hidden>Save .txt</button>
+        <button id="open-another" class="button" type="button" hidden>Open another</button>
+      </div>
+    </div>
+    <canvas id="strip" class="strip" aria-hidden="true"></canvas>
+    <div id="strip-foot" class="strip-foot" hidden>
+      <span>0:00</span>
+      <span class="keys"><kbd>↑</kbd> <kbd>↓</kbd> next line&ensp; <kbd>Space</kbd> play again&ensp; <kbd>F2</kbd> correct&ensp; <kbd>Esc</kbd> stop</span>
+      <span id="strip-end"></span>
+    </div>
+  </section>
+
+  <ol id="lines" class="lines" aria-label="Transcript"></ol>
+</main>
+
+<footer>
+  Speech model: <a target="_blank" rel="noopener" href="https://github.com/FunAudioLLM/SenseVoice">SenseVoice-small</a> by Alibaba Group (FunAudioLLM), converted by <a target="_blank" rel="noopener" href="https://github.com/k2-fsa/sherpa-onnx">k2-fsa</a>.
+  Speech detector: <a target="_blank" rel="noopener" href="https://github.com/snakers4/silero-vad">Silero VAD</a>.
+  Engine: <a target="_blank" rel="noopener" href="https://onnxruntime.ai">ONNX Runtime</a> by Microsoft.
+  <a target="_blank" rel="noopener" href="licences.html">Licences</a>
+</footer>
+
+<input id="file" type="file" accept="audio/*,video/mp4,video/webm,.m4a,.flac,.opus" hidden>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog">
+    <h2 id="settings-title">Settings</h2>
+    <label class="field" for="sensitivity">Speech detector</label>
+    <input id="sensitivity" type="range" min="1" max="8" step="1" aria-describedby="sensitivity-help">
+    <div class="range-ends"><span>Ignores more noise</span><span>Catches quieter words</span></div>
+    <p id="sensitivity-help" class="help">Move it right if words are missing, left if noises turn into text.</p>
+    <label class="check"><input id="join" type="checkbox"> Join short clips to the next one</label>
+    <p class="help">Keeps a lone number such as 二 on the same line as the word after it. Short sounds are easier to recognise that way.</p>
+    <dl id="facts" class="facts"></dl>
+    <div class="dialog-buttons">
+      <!-- type="button", because Enter presses a form's first submit button, and that must be Done -->
+      <button id="run-again" class="button" type="button" hidden>Transcribe again</button>
+      <button class="button strong" value="close">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="unsaved" aria-labelledby="unsaved-title">
+  <form method="dialog">
+    <h2 id="unsaved-title">Save your corrections first?</h2>
+    <p>You changed this transcript, and the changes aren't saved yet.</p>
+    <div class="dialog-buttons">
+      <button class="button" value="cancel">Go back</button>
+      <button class="button" value="discard">Don't save</button>
+      <button class="button strong" value="save">Save .txt</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="notice" aria-labelledby="notice-title">
+  <form method="dialog">
+    <h2 id="notice-title"></h2>
+    <p id="notice-text"></p>
+    <div class="dialog-buttons"><button class="button strong">OK</button></div>
+  </form>
+</dialog>
+
+</body>
+</html>
