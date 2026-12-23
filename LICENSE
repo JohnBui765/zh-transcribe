@@ -1,0 +1,38 @@
+ZH Transcribe
+Copyright (c) 2026 JohnBui765. All rights reserved.
+
+This is not open-source software. "The Work" below means the code, texts, pictures and data in this
+repository and in the app made from it, except the parts made by others.
+
+What you may do
+  Open and use the app, free of charge, at its own address:
+  https://johnbui765.github.io/zh-transcribe/
+
+What needs written permission from the owner first
+  - copying, changing, publishing, selling or lending the Work, or putting it on another website;
+  - using the Work to train, fine-tune, test or evaluate an AI model, or adding it to a dataset.
+    All rights in text and data mining are reserved, including the reservation described in
+    Article 4(3) of Directive (EU) 2019/790.
+
+  Ask through the GitHub account JohnBui765. Being able to see this repository is not permission.
+
+Parts made by others
+  These parts belong to their authors and keep their own licences. Nothing above limits what those
+  licences allow.
+  - SenseVoice-small, the speech model, by Alibaba Group (FunAudioLLM), https://github.com/FunAudioLLM/SenseVoice
+    Converted to ONNX by k2-fsa (sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17).
+    In docs/model/, sensevoice-small.int8.onnx.*, sensevoice.json and tokens.txt:
+    FunASR Model Open Source License Agreement 1.1, docs/model/LICENSE-sensevoice.txt
+  - Silero VAD, the speech detector, by the Silero Team, https://github.com/snakers4/silero-vad
+    docs/model/silero_vad.onnx: MIT licence, docs/model/LICENSE-silero-vad.txt
+  - ONNX Runtime Web, the engine, by Microsoft, https://github.com/microsoft/onnxruntime
+    docs/vendor/onnxruntime-web/: MIT licence, LICENSE.txt and ThirdPartyNotices.txt in that folder
+  - The rules in docs/js/engine/speech-detector.js follow sherpa-onnx's VoiceActivityDetector by k2-fsa,
+    https://github.com/k2-fsa/sherpa-onnx, Copyright (c) Xiaomi Corporation: Apache License 2.0,
+    docs/js/engine/LICENSE-sherpa-onnx.txt
+  - The character in the app icon is drawn from LXGW WenKai, https://github.com/lxgw/LxgwWenKai:
+    SIL Open Font License 1.1
+
+No warranty
+  The Work is provided as it is, without any warranty. The owner is not liable for any damage that comes
+  from using it.

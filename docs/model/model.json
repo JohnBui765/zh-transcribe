@@ -1,0 +1,76 @@
+{
+ "files": [
+  {
+   "name": "sensevoice.json",
+   "size": 12223,
+   "sha256": "9dee06bb0c80a342d2b94e409394075993e1b3f90fa97f6c95c2cfaf24ec50e2"
+  },
+  {
+   "name": "tokens.txt",
+   "size": 176673,
+   "sha256": "65fef64a04a68aea7ab10461d90964ee562b3b67e8ceb1f46e4ba47e7c3618bc"
+  },
+  {
+   "name": "silero_vad.onnx",
+   "size": 643854,
+   "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6"
+  },
+  {
+   "name": "sensevoice-small.int8.onnx",
+   "size": 239233841,
+   "sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+   "parts": [
+    {
+     "name": "sensevoice-small.int8.onnx.001",
+     "size": 25165824,
+     "sha256": "824858f502e1de50c94f3829dab5f59d5f4159f98413a94fdb44e9bf459b938c"
+    },
+    {
+     "name": "sensevoice-small.int8.onnx.002",
+     "size": 25165824,
+     "sha256": "c7dccbbcfa74ee807e7034ab17523d810d2c49b502320e036a256c2d568bae0e"
+    },
+    {
+     "name": "sensevoice-small.int8.onnx.003",
+     "size": 25165824,
+     "sha256": "033d619e2761734e542743d22d3c3537098c0544df08f04d245066943493ab94"
+    },
+    {
+     "name": "sensevoice-small.int8.onnx.004",
+     "size": 25165824,
+     "sha256": "c74e1dc22409502bb9fe37820bb26c3764ecca0f8bd550cc67125d82edf30061"
+    },
+    {
+     "name": "sensevoice-small.int8.onnx.005",
+     "size": 25165824,
+     "sha256": "5c4dc1a974ae58db05c6569bf163dab53b5ac67a8de6343f9dc6eb6fc0a059ce"
+    },
+    {
+     "name": "sensevoice-small.int8.onnx.006",
+     "size": 25165824,
+     "sha256": "c401dab9fc0ab7d5ae1ba1fe19cd5e7fab0b466d300040f27e2542c1c56bb537"
+    },
+    {
+     "name": "sensevoice-small.int8.onnx.007",
+     "size": 25165824,
+     "sha256": "5f3e4b34b7fe3d04672c040165a9744f2f7f28a4cf7585e38b5be0707dcff448"
+    },
+    {
+     "name": "sensevoice-small.int8.onnx.008",
+     "size": 25165824,
+     "sha256": "738a6f9e84493613af3caaffc5a8e4d9575fc2017d084f03457b3d0d7df8586c"
+    },
+    {
+     "name": "sensevoice-small.int8.onnx.009",
+     "size": 25165824,
+     "sha256": "ceb7324a3a49ea27216573ca184d2f24018535364c12aa00b372c55f53a436f9"
+    },
+    {
+     "name": "sensevoice-small.int8.onnx.010",
+     "size": 12741425,
+     "sha256": "00e0f297f40351589e5bb0bf21a4bf36d0ed54b2ea9551be8e21407811b16cff"
+    }
+   ]
+  }
+ ]
+}
