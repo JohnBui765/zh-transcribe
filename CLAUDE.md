@@ -12,7 +12,7 @@ A desktop PWA for one learner of Chinese (HSK 1). He drops in a listening track,
 
 ## 2. Hosting: rules that must not break
 
-- GitHub Pages publishes **only `docs/`**, at `https://johnbui765.github.io/zh-transcribe/`. The repository is private, but the page is open to anyone with the link. Nothing private may ever be put in `docs/`.
+- GitHub Pages publishes **only `docs/`**, at `https://johnbui765.github.io/zh-transcribe/`. **The repository is public**, so anyone can read every file and the whole history, not only the page. Nothing private may ever be put in it. On GitHub's free plan it has to stay public: making it private takes the page offline.
 - **All his PWAs share the origin `johnbui765.github.io`**, and with it one Cache Storage and one localStorage:
   - manifest `"id": "/zh-transcribe/"`, never `"./"` or `"/"`;
   - every cache name starts with `zh-transcribe-`, and the service worker deletes only caches with that prefix;
